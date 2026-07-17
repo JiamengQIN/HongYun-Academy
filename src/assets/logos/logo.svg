@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 580">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C62828"/>
+      <stop offset="50%" stop-color="#E53935"/>
+      <stop offset="100%" stop-color="#FF6F60"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+    <linearGradient id="text-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFE0B2"/>
+    </linearGradient>
+    <linearGradient id="page-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.35)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.12)"/>
+    </linearGradient>
+    <linearGradient id="page-mid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.08)"/>
+    </linearGradient>
+    <linearGradient id="page-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.14)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.04)"/>
+    </linearGradient>
+    <radialGradient id="glow-center" cx="50%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="rgba(255,215,79,0.18)"/>
+      <stop offset="100%" stop-color="rgba(255,215,79,0)"/>
+    </radialGradient>
+    <filter id="star-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+      <feColorMatrix in="blur" type="matrix"
+        values="1 0 0 0 0  0 0.9 0 0 0  0 0 0.2 0 0  0 0 0 0.6 0" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="shadow-soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="rgba(0,0,0,0.15)"/>
+    </filter>
+    <filter id="text-shadow" x="-5%" y="-10%" width="110%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.2)"/>
+    </filter>
+  </defs>
+
+  <!-- 背景圆角矩形 -->
+  <rect width="512" height="580" rx="128" ry="128" fill="url(#bg)"/>
+
+  <!-- 背景装饰：同心弧线 -->
+  <g opacity="0.08">
+    <circle cx="256" cy="210" r="220" fill="none" stroke="white" stroke-width="1.5"/>
+    <circle cx="256" cy="210" r="185" fill="none" stroke="white" stroke-width="1"/>
+    <circle cx="256" cy="210" r="150" fill="none" stroke="white" stroke-width="0.8"/>
+  </g>
+
+  <!-- 背景装饰：四角弧形 -->
+  <g opacity="0.06" stroke="white" stroke-width="1" fill="none">
+    <path d="M 60,80 Q 80,45 120,40"/>
+    <path d="M 55,120 Q 60,80 95,65"/>
+    <path d="M 452,80 Q 432,45 392,40"/>
+    <path d="M 457,120 Q 452,80 417,65"/>
+    <path d="M 60,480 Q 80,515 120,520"/>
+    <path d="M 55,440 Q 60,480 95,495"/>
+    <path d="M 452,480 Q 432,515 392,520"/>
+    <path d="M 457,440 Q 452,480 417,495"/>
+  </g>
+
+  <!-- 中心光晕 -->
+  <ellipse cx="256" cy="200" rx="180" ry="150" fill="url(#glow-center)"/>
+
+  <!-- ============ 书本组（上移） ============ -->
+  <g transform="translate(256, 230)" filter="url(#shadow-soft)">
+
+    <!-- 第三层（最底） -->
+    <path d="M -6,-125 C -6,-140 -175,-165 -205,-100 L -205,90 C -175,45 -6,15 -6,5 Z"
+          fill="url(#page-dark)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+    <path d="M 6,-125 C 6,-140 175,-165 205,-100 L 205,90 C 175,45 6,15 6,5 Z"
+          fill="url(#page-dark)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+
+    <!-- 第二层（中间） -->
+    <path d="M -4,-118 C -4,-132 -160,-155 -188,-93 L -188,78 C -160,38 -4,10 -4,0 Z"
+          fill="url(#page-mid)" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+    <path d="M 4,-118 C 4,-132 160,-155 188,-93 L 188,78 C 160,38 4,10 4,0 Z"
+          fill="url(#page-mid)" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+
+    <!-- 第一层（最顶） -->
+    <path d="M -2,-110 C -2,-122 -145,-142 -170,-85 L -170,65 C -145,30 -2,6 -2,-4 Z"
+          fill="url(#page-light)" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 2,-110 C 2,-122 145,-142 170,-85 L 170,65 C 145,30 2,6 2,-4 Z"
+          fill="url(#page-light)" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- 左侧文字行 -->
+    <g opacity="0.12" stroke="white" stroke-width="1.5" stroke-linecap="round">
+      <line x1="-25" y1="-85" x2="-100" y2="-95"/>
+      <line x1="-25" y1="-70" x2="-110" y2="-80"/>
+      <line x1="-25" y1="-55" x2="-95" y2="-63"/>
+      <line x1="-25" y1="-40" x2="-105" y2="-48"/>
+      <line x1="-25" y1="-25" x2="-80" y2="-31"/>
+      <line x1="-25" y1="-10" x2="-100" y2="-16"/>
+      <line x1="-25" y1="5" x2="-90" y2="0"/>
+      <line x1="-25" y1="20" x2="-75" y2="16"/>
+    </g>
+
+    <!-- 右侧文字行 -->
+    <g opacity="0.12" stroke="white" stroke-width="1.5" stroke-linecap="round">
+      <line x1="25" y1="-85" x2="100" y2="-95"/>
+      <line x1="25" y1="-70" x2="110" y2="-80"/>
+      <line x1="25" y1="-55" x2="95" y2="-63"/>
+      <line x1="25" y1="-40" x2="105" y2="-48"/>
+      <line x1="25" y1="-25" x2="80" y2="-31"/>
+      <line x1="25" y1="-10" x2="100" y2="-16"/>
+      <line x1="25" y1="5" x2="90" y2="0"/>
+      <line x1="25" y1="20" x2="75" y2="16"/>
+    </g>
+
+    <!-- 书脊 -->
+    <line x1="0" y1="-115" x2="0" y2="68"
+          stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="-100" r="2.5" fill="rgba(255,255,255,0.3)"/>
+    <circle cx="0" cy="50" r="2.5" fill="rgba(255,255,255,0.3)"/>
+  </g>
+
+  <!-- ============ 五角星 ============ -->
+  <g transform="translate(256, 120)" filter="url(#star-glow)">
+    <polygon
+      points="0,-58 13,-19 55,-19 23,5 35,45 0,22 -35,45 -23,5 -55,-19 -13,-19"
+      fill="url(#star)"/>
+    <polygon
+      points="0,-45 9,-19 42,-19 18,3 27,34 0,17 -27,34 -18,3 -42,-19 -9,-19"
+      fill="rgba(255,255,255,0.2)"/>
+    <circle cx="0" cy="-5" r="11" fill="rgba(255,255,255,0.15)"/>
+  </g>
+
+  <!-- ============ 装饰分隔线 ============ -->
+  <g transform="translate(256, 420)" opacity="0.5">
+    <line x1="-120" y1="0" x2="-20" y2="0" stroke="white" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#FFD54F"/>
+    <line x1="20" y1="0" x2="120" y2="0" stroke="white" stroke-width="1" stroke-linecap="round"/>
+  </g>
+
+  <!-- ============ 主标题：红韵学堂 ============ -->
+  <text x="256" y="470"
+        text-anchor="middle"
+        font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif"
+        font-size="62"
+        font-weight="900"
+        letter-spacing="12"
+        fill="url(#text-grad)"
+        filter="url(#text-shadow)">红韵学堂</text>
+
+  <!-- ============ 英文副标 ============ -->
+  <text x="256" y="500"
+        text-anchor="middle"
+        font-family="'Inter','Helvetica Neue',sans-serif"
+        font-size="15"
+        font-weight="600"
+        letter-spacing="6"
+        fill="rgba(255,255,255,0.45)">HONGYUN ACADEMY</text>
+
+  <!-- ============ 底部标语 ============ -->
+  <text x="256" y="530"
+        text-anchor="middle"
+        font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif"
+        font-size="14"
+        font-weight="400"
+        letter-spacing="4"
+        fill="rgba(255,255,255,0.35)">传承红色基因 · 赓续精神血脉</text>
+
+  <!-- ============ 角落小星装饰 ============ -->
+  <g opacity="0.18">
+    <polygon transform="translate(100,85) scale(0.35)" points="0,-20 5,-7 18,-7 8,3 12,16 0,8 -12,16 -8,3 -18,-7 -5,-7" fill="white"/>
+    <polygon transform="translate(412,85) scale(0.3)" points="0,-20 5,-7 18,-7 8,3 12,16 0,8 -12,16 -8,3 -18,-7 -5,-7" fill="white"/>
+    <polygon transform="translate(90,500) scale(0.22)" points="0,-20 5,-7 18,-7 8,3 12,16 0,8 -12,16 -8,3 -18,-7 -5,-7" fill="white"/>
+    <polygon transform="translate(422,500) scale(0.25)" points="0,-20 5,-7 18,-7 8,3 12,16 0,8 -12,16 -8,3 -18,-7 -5,-7" fill="white"/>
+  </g>
+
+  <!-- ============ 底部弧线装饰 ============ -->
+  <g opacity="0.08" fill="none" stroke="white" stroke-width="1.2">
+    <path d="M 100,555 Q 256,540 412,555"/>
+  </g>
+</svg>
